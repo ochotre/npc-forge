@@ -96,11 +96,8 @@
     if (options.age != null) {
       age = options.age;
     } else {
-      const forceAdult = Boolean(options.jobLocked);
-      const isAdult = forceAdult || Math.random() > 0.12;
-      let lo = isAdult ? species.adult[0] : species.child[0];
-      const hi = isAdult ? species.adult[1] : species.child[1];
-      if (forceAdult) lo = Math.max(lo, 18);
+      let lo = Math.max(species.adult[0], 18);
+      const hi = species.adult[1];
       if (lo > hi) lo = hi;
       age = randInt(lo, hi);
     }
@@ -306,10 +303,7 @@
     const opts = {};
     if (spIdx !== '') opts.species = data.species[Number(spIdx)];
     if (genderId) opts.gender = data.genders.find((g) => g.id === genderId);
-    if (jobVal) {
-      opts.job = jobVal;
-      opts.jobLocked = true;
-    }
+    if (jobVal) opts.job = jobVal;
     if (ageVal !== '') {
       const parsed = Number(ageVal);
       if (!Number.isNaN(parsed) && parsed > 0) opts.age = Math.floor(parsed);
