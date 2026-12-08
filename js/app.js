@@ -90,17 +90,23 @@
     const gender = options.gender || pick(randomGenders);
     const first = pick(FIRST[gender.id]);
     const last = pick(LAST);
-    const job = options.job || pick(data.jobs);
+    const baseJob = options.job || pick(data.jobs);
 
     let age;
     if (options.age != null) {
       age = options.age;
+    } else if (Math.random() < 0.15) {
+      age = randInt(12, 17);
     } else {
       let lo = Math.max(species.adult[0], 18);
       const hi = species.adult[1];
       if (lo > hi) lo = hi;
       age = randInt(lo, hi);
     }
+
+    const job = age < 18
+      ? ui.apprenticePrefix + (window.NPC_I18N.lang === 'es' ? baseJob.toLowerCase() : baseJob)
+      : baseJob;
 
     const stats = {};
     STAT_ORDER.forEach((key) => { stats[key] = pick(STAT_BAG); });
@@ -147,7 +153,7 @@
           const statKey = key.slice(5);
           currentNpc.stats[statKey] = val;
           const modEl = el.parentElement.querySelector('.stat-mod');
-          if (modEl) modEl.textContent = `${ui.statKeys[statKey]} ${calcMod(val)}`;
+          if (modEl) modEl.textContent = `(${calcMod(val)})`;
         } else {
           currentNpc[key] = val;
         }
@@ -178,8 +184,8 @@
       const val = npc.stats[k];
       return `
         <div class="stat-cell">
-          <b class="stat-score" contenteditable="true" data-k="stat.${k}">${escapeHtml(val)}</b>
-          <span class="stat-mod">${escapeHtml(ui.statKeys[k])} ${calcMod(val)}</span>
+          <span class="stat-abbr">${escapeHtml(ui.statKeys[k])}</span>
+          <span class="stat-val-row"><b class="stat-score" contenteditable="true" data-k="stat.${k}">${escapeHtml(val)}</b> <span class="stat-mod">(${calcMod(val)})</span></span>
         </div>`;
     }).join('');
 
