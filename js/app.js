@@ -259,7 +259,7 @@
           const statKey = key.slice(5);
           currentNpc.stats[statKey] = val;
           const modEl = el.parentElement.querySelector('.stat-mod');
-          if (modEl) modEl.textContent = `(${calcMod(val)})`;
+          if (modEl) modEl.textContent = calcMod(val);
           if (statKey === 'STR' || statKey === 'DEX') {
             const combatEl = document.getElementById('combatNote');
             if (combatEl) combatEl.innerHTML = renderAttackHtml(currentNpc);
@@ -295,7 +295,8 @@
       return `
         <div class="stat-cell">
           <span class="stat-abbr">${escapeHtml(ui.statKeys[k])}</span>
-          <span class="stat-val-row"><b class="stat-score" contenteditable="true" data-k="stat.${k}">${escapeHtml(val)}</b> <span class="stat-mod">(${calcMod(val)})</span></span>
+          <span class="stat-mod">${calcMod(val)}</span>
+          <b class="stat-score" contenteditable="true" data-k="stat.${k}">${escapeHtml(val)}</b>
         </div>`;
     }).join('');
 
