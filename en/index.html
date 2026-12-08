@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NPC Forge — D&amp;D 5.5e / 2024 Villager &amp; Commoner Generator</title>
+
+  <!-- SEO & Social Meta Tags (English Search Intent) -->
+  <meta name="description" content="Free D&amp;D 5e and 2024 commoner and villager NPC generator. Create table-ready characters with appearance, voice cues, plot hooks, and an inline-editable stat block.">
+  <meta name="keywords" content="dnd npc generator, dnd 2024 commoner generator, villager generator 5e, npc forge, tabletop rpg npc maker, dungeon master tools">
+  <meta name="author" content="NPC Forge Engine">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#06080F">
+
+  <!-- Canonical & Multilingual SEO (Bidirectional hreflang & x-default) -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="canonical" href="https://npcforge.appfor.cloud/en/">
+  <link rel="alternate" hreflang="es" href="https://npcforge.appfor.cloud/">
+  <link rel="alternate" hreflang="en" href="https://npcforge.appfor.cloud/en/">
+  <link rel="alternate" hreflang="x-default" href="https://npcforge.appfor.cloud/">
+
+  <!-- Open Graph / Facebook / Discord -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://npcforge.appfor.cloud/en/">
+  <meta property="og:title" content="NPC Forge — D&amp;D 5.5e / 2024 Villager &amp; Commoner Generator">
+  <meta property="og:description" content="Generate table-ready D&amp;D 2024 villagers in one click: species, profession, voice, plot hooks, and an editable stat block ready to copy or print.">
+  <meta property="og:site_name" content="NPC Forge Engine">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NPC Forge — D&amp;D 2024 Villager Generator">
+  <meta name="twitter:description" content="Fast D&amp;D 5.5e commoner NPC generator with live inline editing, voice cues, plot hooks, and stat block.">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NPC Forge",
+    "url": "https://npcforge.appfor.cloud/en/",
+    "inLanguage": "en-US",
+    "operatingSystem": "All",
+    "applicationCategory": "GameApplication",
+    "applicationSubCategory": "Tabletop RPG Utility",
+    "description": "Lightweight web utility to generate D&D 5.5e / 2024 commoner villagers with editable stat blocks, voice mannerisms, background traits, and plot hooks.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Full random or custom generation by species, gender, age, and profession",
+      "D&D 2024 CR 0 Commoner stat block",
+      "Live inline editing on every sheet field",
+      "One-click clipboard export and clean print layout",
+      "Symmetric bilingual English & Spanish support (en/es)"
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../css/styles.css?v=20261207">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Arcane Navigation Bar -->
+  <header class="arcane-navbar" role="banner">
+    <a href="/en/" class="brand-wrapper" aria-label="NPC Forge Home">
+      <div class="brand-sigil" aria-hidden="true">⚜</div>
+      <span class="brand-text">NPC FORGE</span>
+      <span class="brand-badge">D&amp;D 2024</span>
+    </a>
+
+    <div class="nav-actions">
+      <div class="forge-switcher">
+        <button class="btn-pill forge-switcher-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="const p=this.closest('.forge-switcher');const o=p.classList.toggle('open');this.setAttribute('aria-expanded',String(o));">
+          <span>Forges</span>
+          <svg class="chevron" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="forge-switcher-menu" role="menu">
+          <a href="https://appfor.cloud/en/" class="forge-switcher-item" role="menuitem">
+            <span>Home</span>
+            <span class="forge-switcher-sub">appfor.cloud</span>
+          </a>
+          <a href="https://spellforge.appfor.cloud/en/" class="forge-switcher-item" role="menuitem">
+            <span>✦ SpellForge</span>
+            <span class="forge-switcher-sub">Spells</span>
+          </a>
+          <a href="https://monsterforge.appfor.cloud/en/" class="forge-switcher-item" role="menuitem">
+            <span>⚔ MonsterForge</span>
+            <span class="forge-switcher-sub">Monsters</span>
+          </a>
+          <a href="https://npcforge.appfor.cloud/en/" class="forge-switcher-item active" role="menuitem" aria-current="page">
+            <span>⚜ NPC Forge</span>
+            <span class="forge-switcher-sub">Villagers</span>
+          </a>
+        </div>
+      </div>
+
+      <button class="btn-pill" id="themeToggleBtn" type="button" aria-label="Toggle theme" title="Toggle theme" aria-pressed="false">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+
+      <a href="/" class="btn-pill" id="langToggleBtn" hreflang="es" lang="es" aria-label="Cambiar a versión en español (NPC Forge ES)" title="Versión en español">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>ES</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-container" role="main">
+
+    <!-- Hero Header -->
+    <section class="hero-section" aria-labelledby="heroTitle">
+      <span class="hero-tag">Instant Villager Generator · D&amp;D 5.5e</span>
+      <h1 class="hero-title" id="heroTitle">Forge Table-Ready Villagers &amp; Commoner NPCs</h1>
+      <p class="hero-subtitle">Generate grounded townsfolk with appearance, voice mannerisms, plot hooks, and a live-editable stat block.</p>
+    </section>
+
+    <!-- Studio Control Bar -->
+    <section class="npc-control-bar" aria-label="Generator controls">
+      <div class="control-bar-top">
+        <div class="mode-group" role="group" aria-label="Generation mode">
+          <span class="mode-label">Mode</span>
+          <button class="chip-btn" type="button" id="modeRandom" aria-pressed="true">Full Random</button>
+          <button class="chip-btn" type="button" id="modeCustom" aria-pressed="false">Custom</button>
+        </div>
+        <button class="btn-primary" id="btnGenerate" type="button">Generate Villager</button>
+      </div>
+
+      <div class="custom-fields" id="customFields">
+        <div class="field">
+          <label for="fAge">Age</label>
+          <input id="fAge" type="number" min="1" placeholder="Random">
+        </div>
+        <div class="field">
+          <label for="fSpecies">Species or Subspecies</label>
+          <select id="fSpecies"></select>
+        </div>
+        <div class="field">
+          <label for="fGender">Gender</label>
+          <select id="fGender"></select>
+        </div>
+        <div class="field">
+          <label for="fJob">Profession</label>
+          <select id="fJob"></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Generated NPC Sheet -->
+    <article class="npc-sheet-card" id="sheet" aria-live="polite"></article>
+
+  </main>
+
+  <!-- Arcane Footer -->
+  <footer class="arcane-footer" role="contentinfo">
+    <div>NPC Forge — Part of the Forge Suite for Dungeon Masters and the open D&amp;D community.</div>
+    <div class="footer-disclaimer">
+      Compatible with the System Reference Document (SRD 5.1 / SRD 5.2) published under the Creative Commons Attribution 4.0 International License (CC-BY-4.0).
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <aside class="toast-notice" id="toastNotice" role="status" aria-live="polite"></aside>
+
+  <script src="../js/i18n.js?v=20261207"></script>
+  <script src="../js/app.js?v=20261207"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+/**
+ * NPC Forge — Lightweight D&D 5.5e / 2024 Commoner Generator
+ * Clean, zero-dependency, bilingual (es/en) via window.NPC_I18N.
+ */
+(function () {
+  'use strict';
+
+  const { t } = window.NPC_I18N;
+  const ui = t.ui;
+  const data = t.data;
+
+  const FIRST = {
+    masc: ['Aldric', 'Bram', 'Cedric', 'Dorian', 'Edric', 'Finnian', 'Gareth', 'Hadrian', 'Ivo', 'Jorund', 'Kael', 'Leoric', 'Merrick', 'Osric', 'Perrin', 'Quentin', 'Roderic', 'Soren', 'Thorne', 'Ulric', 'Vance', 'Wulfric', 'Yorick'],
+    fem: ['Aelis', 'Brienne', 'Cora', 'Daphne', 'Elowen', 'Faye', 'Gwendolyn', 'Helena', 'Isolde', 'Jora', 'Liora', 'Maeve', 'Nerys', 'Odette', 'Phaedra', 'Rowena', 'Seraphine', 'Tamsin', 'Una', 'Vespera', 'Wynne', 'Ysolde'],
+    nb: ['Ash', 'Briar', 'Cedar', 'Dale', 'Ember', 'Fern', 'Grey', 'Haven', 'Indigo', 'Juniper', 'Lark', 'Moss', 'Onyx', 'Pike', 'Quill', 'River', 'Sage', 'Vale', 'Wren']
+  };
+
+  const LAST = [
+    'Ashford', 'Blackwood', 'Brightwater', 'Copperfield', 'Dunhollow',
+    'Fairbrook', 'Greymoor', 'Hartwell', 'Ironvale', 'Kestrel',
+    'Langley', 'Marsh', 'Northam', 'Oakenshield', 'Pebblebrook',
+    'Ravenscroft', 'Stonehill', 'Thornbury', 'Underhill', 'Whitlock'
+  ];
+
+  const STAT_BAG = [8, 9, 9, 10, 10, 10, 10, 10, 11, 11, 12];
+  const STAT_ORDER = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'];
+
+  let customMode = false;
+  let currentNpc = null;
+  let toastTimer = null;
+
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const randInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+  const capitalize = (str) => (str ? str.charAt(0).toUpperCase() + str.slice(1) : '');
+
+  function calcMod(score) {
+    const n = Number(score);
+    const val = Number.isFinite(n) ? Math.floor((n - 10) / 2) : 0;
+    return (val >= 0 ? '+' : '') + val;
+  }
+
+  function rollCoinCount() {
+    const r = Math.random();
+    if (r < 0.30) return 2;
+    if (r < 0.90) return randInt(3, 5);
+    if (r < 0.98) return randInt(6, 9);
+    return 10;
+  }
+
+  function rollCoinType() {
+    const r = Math.random();
+    if (r < 0.30) return data.coinTypes[0];
+    if (r < 0.90) return data.coinTypes[1];
+    return data.coinTypes[2];
+  }
+
+  function buildGear() {
+    const parts = [
+      ui.gearClothes,
+      `${rollCoinCount()} ${rollCoinType()}`,
+      ui.gearTool
+    ];
+    if (Math.random() >= 0.25) {
+      parts.push(pick(data.trinkets));
+    }
+    return parts.join(', ');
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toastNotice');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  function generateNpc(opts) {
+    const options = opts || {};
+    const species = options.species || pick(data.species);
+    const randomGenders = data.genders.filter((g) => g.id !== 'nb');
+    const gender = options.gender || pick(randomGenders);
+    const first = pick(FIRST[gender.id]);
+    const last = pick(LAST);
+    const job = options.job || pick(data.jobs);
+
+    let age;
+    if (options.age != null) {
+      age = options.age;
+    } else {
+      const forceAdult = Boolean(options.jobLocked);
+      const isAdult = forceAdult || Math.random() > 0.12;
+      let lo = isAdult ? species.adult[0] : species.child[0];
+      const hi = isAdult ? species.adult[1] : species.child[1];
+      if (forceAdult) lo = Math.max(lo, 18);
+      if (lo > hi) lo = hi;
+      age = randInt(lo, hi);
+    }
+
+    const stats = {};
+    STAT_ORDER.forEach((key) => { stats[key] = pick(STAT_BAG); });
+
+    const look = data.formatLook(
+      pick(data.hair),
+      pick(data.build),
+      pick(data.face),
+      pick(data.clothes)
+    );
+    const hook = pick(data.hooks);
+    const blurb = data.formatBlurb(first, last, gender.id, job, species.name, age, look, hook);
+
+    return {
+      name: `${first} ${last}`,
+      species: species.name,
+      gender: gender.label,
+      age: String(age),
+      job,
+      alignment: pick(data.alignments),
+      lang: species.lang ? `${ui.commonLang}${ui.langJoin}${species.lang}` : ui.commonLang,
+      stats,
+      hp: '4',
+      ac: '10',
+      speed: `${species.speed} ${ui.speedUnit}`,
+      trait: capitalize(pick(data.traits)),
+      ideal: capitalize(pick(data.ideals)),
+      bond: capitalize(pick(data.bonds)),
+      flaw: capitalize(pick(data.flaws)),
+      look: capitalize(look),
+      voice: capitalize(pick(data.voices)),
+      hook: capitalize(hook),
+      blurb,
+      gear: buildGear()
+    };
+  }
+
+  function bindEditableFields(sheetEl) {
+    sheetEl.querySelectorAll('[data-k]').forEach((el) => {
+      el.addEventListener('input', () => {
+        const key = el.getAttribute('data-k');
+        const val = el.textContent.trim();
+        if (key.startsWith('stat.')) {
+          const statKey = key.slice(5);
+          currentNpc.stats[statKey] = val;
+          const modEl = el.parentElement.querySelector('.stat-mod');
+          if (modEl) modEl.textContent = `${ui.statKeys[statKey]} ${calcMod(val)}`;
+        } else {
+          currentNpc[key] = val;
+        }
+      });
+    });
+  }
+
+  function buildClipboardText(npc) {
+    const s = npc.stats;
+    const sk = ui.statKeys;
+    return [
+      `${npc.name} | ${npc.species} · ${npc.gender} · ${npc.age} ${ui.ageSuffix} | ${npc.job}`,
+      npc.blurb,
+      `${ui.acLabel} ${npc.ac} | ${ui.hpLabel} ${npc.hp} | ${ui.speedLabel} ${npc.speed}`,
+      `${sk.STR} ${s.STR} (${calcMod(s.STR)}) | ${sk.DEX} ${s.DEX} (${calcMod(s.DEX)}) | ${sk.CON} ${s.CON} (${calcMod(s.CON)}) | ${sk.INT} ${s.INT} (${calcMod(s.INT)}) | ${sk.WIS} ${s.WIS} (${calcMod(s.WIS)}) | ${sk.CHA} ${s.CHA} (${calcMod(s.CHA)})`,
+      `${ui.lookLabel}: ${npc.look}`,
+      `${ui.voiceLabel}: ${npc.voice}`,
+      `${ui.traitLabel}: ${npc.trait}. ${ui.idealLabel}: ${npc.ideal}. ${ui.bondLabel}: ${npc.bond}. ${ui.flawLabel}: ${npc.flaw}.`,
+      `${ui.hookLabel}: ${npc.hook}`
+    ].join('\n');
+  }
+
+  function renderNpc(npc) {
+    const sheetEl = document.getElementById('sheet');
+    if (!sheetEl) return;
+
+    const statsHtml = STAT_ORDER.map((k) => {
+      const val = npc.stats[k];
+      return `
+        <div class="stat-cell">
+          <b class="stat-score" contenteditable="true" data-k="stat.${k}">${escapeHtml(val)}</b>
+          <span class="stat-mod">${escapeHtml(ui.statKeys[k])} ${calcMod(val)}</span>
+        </div>`;
+    }).join('');
+
+    sheetEl.innerHTML = `
+      <div class="sheet-header">
+        <p class="sheet-kicker">${escapeHtml(ui.kicker)}</p>
+        <h2 class="npc-name" contenteditable="true" data-k="name">${escapeHtml(npc.name)}</h2>
+        <div class="npc-tags">
+          <span class="npc-tag" contenteditable="true" data-k="species">${escapeHtml(npc.species)}</span>
+          <span class="npc-tag" contenteditable="true" data-k="gender">${escapeHtml(npc.gender)}</span>
+          <span class="npc-tag"><span contenteditable="true" data-k="age">${escapeHtml(npc.age)}</span> ${escapeHtml(ui.ageSuffix)}</span>
+          <span class="npc-tag" contenteditable="true" data-k="job">${escapeHtml(npc.job)}</span>
+        </div>
+      </div>
+
+      <p class="npc-blurb" contenteditable="true" data-k="blurb">${escapeHtml(npc.blurb)}</p>
+
+      <div class="sheet-grid">
+        <section class="sheet-col" aria-label="${escapeHtml(ui.personaHeading)}">
+          <h3 class="section-heading">${escapeHtml(ui.personaHeading)}</h3>
+          <dl class="kv-list">
+            <dt>${escapeHtml(ui.lookLabel)}</dt><dd contenteditable="true" data-k="look">${escapeHtml(npc.look)}</dd>
+            <dt>${escapeHtml(ui.voiceLabel)}</dt><dd contenteditable="true" data-k="voice">${escapeHtml(npc.voice)}</dd>
+            <dt>${escapeHtml(ui.jobLabel)}</dt><dd contenteditable="true" data-k="job">${escapeHtml(npc.job)}</dd>
+            <dt>${escapeHtml(ui.traitLabel)}</dt><dd contenteditable="true" data-k="trait">${escapeHtml(npc.trait)}</dd>
+            <dt>${escapeHtml(ui.idealLabel)}</dt><dd contenteditable="true" data-k="ideal">${escapeHtml(npc.ideal)}</dd>
+            <dt>${escapeHtml(ui.bondLabel)}</dt><dd contenteditable="true" data-k="bond">${escapeHtml(npc.bond)}</dd>
+            <dt>${escapeHtml(ui.flawLabel)}</dt><dd contenteditable="true" data-k="flaw">${escapeHtml(npc.flaw)}</dd>
+            <dt>${escapeHtml(ui.hookLabel)}</dt><dd contenteditable="true" data-k="hook">${escapeHtml(npc.hook)}</dd>
+          </dl>
+        </section>
+
+        <section class="sheet-col" aria-label="${escapeHtml(ui.sheetHeading)}">
+          <h3 class="section-heading">${escapeHtml(ui.sheetHeading)}</h3>
+          <div class="stats-grid" aria-label="${escapeHtml(ui.statsAria)}">${statsHtml}</div>
+          <dl class="kv-list">
+            <dt>${escapeHtml(ui.acLabel)}</dt><dd contenteditable="true" data-k="ac">${escapeHtml(npc.ac)}</dd>
+            <dt>${escapeHtml(ui.hpLabel)}</dt><dd contenteditable="true" data-k="hp">${escapeHtml(npc.hp)}</dd>
+            <dt>${escapeHtml(ui.speedLabel)}</dt><dd contenteditable="true" data-k="speed">${escapeHtml(npc.speed)}</dd>
+            <dt>${escapeHtml(ui.alignmentLabel)}</dt><dd contenteditable="true" data-k="alignment">${escapeHtml(npc.alignment)}</dd>
+            <dt>${escapeHtml(ui.langLabel)}</dt><dd contenteditable="true" data-k="lang">${escapeHtml(npc.lang)}</dd>
+            <dt>${escapeHtml(ui.gearLabel)}</dt><dd contenteditable="true" data-k="gear">${escapeHtml(npc.gear)}</dd>
+          </dl>
+          <p class="combat-note">${escapeHtml(ui.combatNote)}</p>
+        </section>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn-primary" id="btnAnother" type="button">${escapeHtml(ui.anotherBtn)}</button>
+        <button class="btn-secondary" id="btnCopy" type="button">${escapeHtml(ui.copyBtn)}</button>
+        <button class="btn-secondary" id="btnExportPdf" type="button">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          <span>${escapeHtml(ui.exportPdfBtn)}</span>
+        </button>
+      </div>
+    `;
+
+    bindEditableFields(sheetEl);
+
+    document.getElementById('btnAnother').addEventListener('click', () => {
+      currentNpc = runGenerate();
+      renderNpc(currentNpc);
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', () => {
+      const text = buildClipboardText(currentNpc);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(ui.copiedToast))
+          .catch(() => showToast(ui.copyErrorToast));
+      } else {
+        showToast(ui.copyErrorToast);
+      }
+    });
+
+    document.getElementById('btnExportPdf').addEventListener('click', () => {
+      const prevTitle = document.title;
+      const npcName = (currentNpc.name || '').trim();
+      if (npcName) document.title = `${npcName} — NPC Forge`;
+      window.print();
+      setTimeout(() => { document.title = prevTitle; }, 500);
+    });
+  }
+
+  function populateSelects() {
+    const speciesSel = document.getElementById('fSpecies');
+    const genderSel = document.getElementById('fGender');
+    const jobSel = document.getElementById('fJob');
+
+    if (speciesSel) {
+      speciesSel.innerHTML = `<option value="">${escapeHtml(ui.anyOption)}</option>` +
+        data.species.map((s, idx) => `<option value="${idx}">${escapeHtml(s.name)}</option>`).join('');
+    }
+    if (genderSel) {
+      genderSel.innerHTML = `<option value="">${escapeHtml(ui.anyGenderOption)}</option>` +
+        data.genders.map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.label)}</option>`).join('');
+    }
+    if (jobSel) {
+      jobSel.innerHTML = `<option value="">${escapeHtml(ui.anyOption)}</option>` +
+        data.jobs.map((j) => `<option value="${escapeHtml(j)}">${escapeHtml(j)}</option>`).join('');
+    }
+  }
+
+  function setMode(isCustom) {
+    customMode = isCustom;
+    const btnRandom = document.getElementById('modeRandom');
+    const btnCustom = document.getElementById('modeCustom');
+    const fields = document.getElementById('customFields');
+    if (btnRandom) btnRandom.setAttribute('aria-pressed', String(!isCustom));
+    if (btnCustom) btnCustom.setAttribute('aria-pressed', String(isCustom));
+    if (fields) fields.classList.toggle('show', isCustom);
+  }
+
+  function runGenerate() {
+    if (!customMode) return generateNpc();
+    const ageVal = (document.getElementById('fAge')?.value || '').trim();
+    const spIdx = document.getElementById('fSpecies')?.value || '';
+    const genderId = document.getElementById('fGender')?.value || '';
+    const jobVal = document.getElementById('fJob')?.value || '';
+
+    const opts = {};
+    if (spIdx !== '') opts.species = data.species[Number(spIdx)];
+    if (genderId) opts.gender = data.genders.find((g) => g.id === genderId);
+    if (jobVal) {
+      opts.job = jobVal;
+      opts.jobLocked = true;
+    }
+    if (ageVal !== '') {
+      const parsed = Number(ageVal);
+      if (!Number.isNaN(parsed) && parsed > 0) opts.age = Math.floor(parsed);
+    }
+    return generateNpc(opts);
+  }
+
+  function initTheme() {
+    const savedTheme = localStorage.getItem('npcforge_theme');
+    if (savedTheme === 'parchment') {
+      document.documentElement.dataset.theme = 'parchment';
+    }
+    const toggleBtn = document.getElementById('themeToggleBtn');
+    if (!toggleBtn) return;
+    toggleBtn.setAttribute('aria-pressed', String(savedTheme === 'parchment'));
+    toggleBtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'parchment' ? '' : 'parchment';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('npcforge_theme', next);
+      toggleBtn.setAttribute('aria-pressed', String(next === 'parchment'));
+    });
+  }
+
+  function initForgeSwitcher() {
+    const switcher = document.querySelector('.forge-switcher');
+    if (!switcher) return;
+    const btn = switcher.querySelector('.forge-switcher-btn');
+    document.addEventListener('click', (e) => {
+      if (!switcher.contains(e.target)) {
+        switcher.classList.remove('open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && switcher.classList.contains('open')) {
+        switcher.classList.remove('open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function init() {
+    initTheme();
+    initForgeSwitcher();
+    populateSelects();
+
+    document.getElementById('modeRandom')?.addEventListener('click', () => setMode(false));
+    document.getElementById('modeCustom')?.addEventListener('click', () => setMode(true));
+    document.getElementById('btnGenerate')?.addEventListener('click', () => {
+      currentNpc = runGenerate();
+      renderNpc(currentNpc);
+    });
+
+    currentNpc = generateNpc();
+    renderNpc(currentNpc);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="nf-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141828"/>
+      <stop offset="100%" stop-color="#06080F"/>
+    </linearGradient>
+    <linearGradient id="nf-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C97A"/>
+      <stop offset="100%" stop-color="#9A7828"/>
+    </linearGradient>
+    <linearGradient id="nf-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,3 58,17.5 58,46.5 32,61 6,46.5 6,17.5" fill="url(#nf-bg)" stroke="url(#nf-gold)" stroke-width="3.5"/>
+  <!-- Stylized NPC Bust & Cloak -->
+  <circle cx="32" cy="23" r="7.5" fill="url(#nf-gold)"/>
+  <path d="M17 48 C17 37.5, 23.5 33, 32 33 C40.5 33, 47 37.5, 47 48 Z" fill="url(#nf-gold)"/>
+  <!-- Arcane Crest Diamond -->
+  <polygon points="32,36 36.5,41 32,46 27.5,41" fill="url(#nf-teal)" stroke="#06080F" stroke-width="1.2"/>
+</svg>

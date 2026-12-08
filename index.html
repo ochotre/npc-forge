@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NPC Forge — Generador de Aldeanos y NPCs para D&amp;D 5.5e / 2024</title>
+
+  <!-- SEO & Social Meta Tags (Spanish Search Intent) -->
+  <meta name="description" content="Generador gratuito de aldeanos y NPCs comunes para Dungeons &amp; Dragons 5e y Reglas 2024. Crea personajes listos para la mesa con apariencia, voz, ganchos de aventura y ficha editable.">
+  <meta name="keywords" content="generador npc d&d, creador de aldeanos dnd 2024, npc forge, generador personajes no jugadores 5e, ficha aldeano d&d, dungeon master herramientas">
+  <meta name="author" content="NPC Forge Engine">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#06080F">
+
+  <!-- Canonical & Multilingual SEO (Bidirectional hreflang & x-default) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://npcforge.appfor.cloud/">
+  <link rel="alternate" hreflang="es" href="https://npcforge.appfor.cloud/">
+  <link rel="alternate" hreflang="en" href="https://npcforge.appfor.cloud/en/">
+  <link rel="alternate" hreflang="x-default" href="https://npcforge.appfor.cloud/">
+
+  <!-- Open Graph / Facebook / Discord -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://npcforge.appfor.cloud/">
+  <meta property="og:title" content="NPC Forge — Generador de Aldeanos y NPCs para D&amp;D 2024">
+  <meta property="og:description" content="Crea aldeanos y NPCs de D&amp;D 5.5e al instante: nombre, especie, profesión, voz, gancho narrativo y ficha editable lista para copiar o imprimir.">
+  <meta property="og:site_name" content="NPC Forge Engine">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NPC Forge — Generador de Aldeanos D&amp;D 2024">
+  <meta name="twitter:description" content="Generador rápido de NPCs comunes para D&amp;D 5.5e con edición en vivo, voz, ganchos de trama y bloque de estadísticas.">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NPC Forge",
+    "url": "https://npcforge.appfor.cloud/",
+    "inLanguage": "es",
+    "operatingSystem": "All",
+    "applicationCategory": "GameApplication",
+    "applicationSubCategory": "Tabletop RPG Utility",
+    "description": "Herramienta web ligera para generar aldeanos y NPCs comunes de Dungeons & Dragons 5.5e / 2024 con ficha editable, voz, trasfondo y ganchos para la mesa.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Generación aleatoria o personalizada por especie, género, edad y profesión",
+      "Bloque de estadísticas de aldeano CR 0 conforme a D&D 2024",
+      "Edición directa en vivo de cualquier campo de la ficha",
+      "Copia rápida al portapapeles e impresión limpia",
+      "Soporte bilingüe simétrico español e inglés (es/en)"
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css?v=20261207">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Arcane Navigation Bar -->
+  <header class="arcane-navbar" role="banner">
+    <a href="/" class="brand-wrapper" aria-label="NPC Forge Inicio">
+      <div class="brand-sigil" aria-hidden="true">⚜</div>
+      <span class="brand-text">NPC FORGE</span>
+      <span class="brand-badge">D&amp;D 2024</span>
+    </a>
+
+    <div class="nav-actions">
+      <div class="forge-switcher">
+        <button class="btn-pill forge-switcher-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="const p=this.closest('.forge-switcher');const o=p.classList.toggle('open');this.setAttribute('aria-expanded',String(o));">
+          <span>Forjas</span>
+          <svg class="chevron" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="forge-switcher-menu" role="menu">
+          <a href="https://appfor.cloud/" class="forge-switcher-item" role="menuitem">
+            <span>Inicio</span>
+            <span class="forge-switcher-sub">appfor.cloud</span>
+          </a>
+          <a href="https://spellforge.appfor.cloud/" class="forge-switcher-item" role="menuitem">
+            <span>✦ SpellForge</span>
+            <span class="forge-switcher-sub">Conjuros</span>
+          </a>
+          <a href="https://monsterforge.appfor.cloud/" class="forge-switcher-item" role="menuitem">
+            <span>⚔ MonsterForge</span>
+            <span class="forge-switcher-sub">Monstruos</span>
+          </a>
+          <a href="https://npcforge.appfor.cloud/" class="forge-switcher-item active" role="menuitem" aria-current="page">
+            <span>⚜ NPC Forge</span>
+            <span class="forge-switcher-sub">Aldeanos</span>
+          </a>
+        </div>
+      </div>
+
+      <button class="btn-pill" id="themeToggleBtn" type="button" aria-label="Cambiar tema" title="Cambiar tema" aria-pressed="false">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+
+      <a href="/en/" class="btn-pill" id="langToggleBtn" hreflang="en" lang="en" aria-label="Switch to English version (NPC Forge EN)" title="English version">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>EN</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-container" role="main">
+
+    <!-- Hero Header -->
+    <section class="hero-section" aria-labelledby="heroTitle">
+      <span class="hero-tag">Generador Instantáneo de Aldeanos · D&amp;D 5.5e</span>
+      <h1 class="hero-title" id="heroTitle">Forja Aldeanos y NPCs Listos para la Mesa</h1>
+      <p class="hero-subtitle">Genera personajes comunes con apariencia, tono de voz, ganchos narrativos y bloque de estadísticas editable al instante.</p>
+    </section>
+
+    <!-- Studio Control Bar -->
+    <section class="npc-control-bar" aria-label="Controles de generación">
+      <div class="control-bar-top">
+        <div class="mode-group" role="group" aria-label="Modo de generación">
+          <span class="mode-label">Modo</span>
+          <button class="chip-btn" type="button" id="modeRandom" aria-pressed="true">Full Random</button>
+          <button class="chip-btn" type="button" id="modeCustom" aria-pressed="false">Personalizada</button>
+        </div>
+        <button class="btn-primary" id="btnGenerate" type="button">Generar aldeano</button>
+      </div>
+
+      <div class="custom-fields" id="customFields">
+        <div class="field">
+          <label for="fAge">Edad</label>
+          <input id="fAge" type="number" min="1" placeholder="Aleatoria">
+        </div>
+        <div class="field">
+          <label for="fSpecies">Especie o subespecie</label>
+          <select id="fSpecies"></select>
+        </div>
+        <div class="field">
+          <label for="fGender">Género</label>
+          <select id="fGender"></select>
+        </div>
+        <div class="field">
+          <label for="fJob">Profesión</label>
+          <select id="fJob"></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Generated NPC Sheet -->
+    <article class="npc-sheet-card" id="sheet" aria-live="polite"></article>
+
+  </main>
+
+  <!-- Arcane Footer -->
+  <footer class="arcane-footer" role="contentinfo">
+    <div>NPC Forge — Parte de la suite Forge para Dungeon Masters y la comunidad abierta de D&amp;D.</div>
+    <div class="footer-disclaimer">
+      Contenido compatible con el Documento de Referencia del Sistema (SRD 5.1 / SRD 5.2) bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC-BY-4.0).
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <aside class="toast-notice" id="toastNotice" role="status" aria-live="polite"></aside>
+
+  <script src="js/i18n.js?v=20261207"></script>
+  <script src="js/app.js?v=20261207"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Robots.txt for NPC Forge
+User-agent: *
+Allow: /
+Allow: /en/
+
+# Multilingual XML Sitemap
+Sitemap: https://npcforge.appfor.cloud/sitemap.xml
+
+# Google AdSense Crawler Access
+User-agent: Mediapartners-Google
+Allow: /
+Allow: /en/
+
+User-agent: Google-Display-Ads-Bot
+Allow: /
+Allow: /en/
