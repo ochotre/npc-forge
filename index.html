@@ -25,8 +25,8 @@
   <meta property="og:title" content="NPC Forge — Generador de Aldeanos y NPCs para D&amp;D 2024">
   <meta property="og:description" content="Crea aldeanos y NPCs de D&amp;D 5.5e al instante: nombre, especie, profesión, voz, gancho narrativo y ficha editable lista para copiar o imprimir.">
   <meta property="og:site_name" content="NPC Forge Engine">
-  <meta property="og:image" content="https://npcforge.appfor.cloud/npc-generetor.webp">
-  <meta property="og:image:secure_url" content="https://npcforge.appfor.cloud/npc-generetor.webp">
+  <meta property="og:image" content="https://npcforge.appfor.cloud/assets/img/npc-forge-generator-dnd.webp">
+  <meta property="og:image:secure_url" content="https://npcforge.appfor.cloud/assets/img/npc-forge-generator-dnd.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:alt" content="NPC Forge — Generador de NPCs y Aldeanos para Dungeons &amp; Dragons">
   <meta property="og:locale" content="es_ES">
@@ -36,7 +36,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NPC Forge — Generador de Aldeanos D&amp;D 2024">
   <meta name="twitter:description" content="Generador rápido de NPCs comunes para D&amp;D 5.5e con edición en vivo, voz, ganchos de trama y bloque de estadísticas.">
-  <meta name="twitter:image" content="https://npcforge.appfor.cloud/npc-generetor.webp">
+  <meta name="twitter:image" content="https://npcforge.appfor.cloud/assets/img/npc-forge-generator-dnd.webp">
   <meta name="twitter:image:alt" content="NPC Forge — Generador de NPCs para D&amp;D">
 
   <!-- Schema.org JSON-LD Structured Data -->
@@ -46,7 +46,7 @@
     "@type": "SoftwareApplication",
     "name": "NPC Forge",
     "url": "https://npcforge.appfor.cloud/",
-    "image": "https://npcforge.appfor.cloud/npc-generetor.webp",
+    "image": "https://npcforge.appfor.cloud/assets/img/npc-forge-generator-dnd.webp",
     "inLanguage": "es",
     "operatingSystem": "All",
     "applicationCategory": "GameApplication",
@@ -67,7 +67,10 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=20261207">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261208">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -121,14 +124,9 @@
 
     <!-- Hero Header -->
     <section class="hero-section" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <span class="hero-tag">Generador Instantáneo de Aldeanos · D&amp;D 5.5e</span>
-        <h1 class="hero-title" id="heroTitle">Forja Aldeanos y NPCs Listos para la Mesa</h1>
-        <p class="hero-subtitle">Genera personajes comunes con apariencia, tono de voz, ganchos narrativos y bloque de estadísticas editable al instante.</p>
-      </div>
-      <figure class="hero-media">
-        <img src="npc-generetor.webp" alt="NPC Forge — Generador de aldeanos y personajes para D&amp;D" width="600" height="400" loading="eager" decoding="async">
-      </figure>
+      <span class="hero-tag">Generador Instantáneo de Aldeanos · D&amp;D 5.5e</span>
+      <h1 class="hero-title" id="heroTitle">Forja Aldeanos y NPCs Listos para la Mesa</h1>
+      <p class="hero-subtitle">Genera personajes comunes con apariencia, tono de voz, ganchos narrativos y bloque de estadísticas editable al instante.</p>
     </section>
 
     <!-- Studio Control Bar -->
@@ -164,6 +162,18 @@
 
     <!-- Generated NPC Sheet -->
     <article class="npc-sheet-card" id="sheet" aria-live="polite"></article>
+
+    <!-- SEO & Feature Overview Showcase -->
+    <section class="about-showcase" aria-labelledby="aboutTitle">
+      <figure class="about-media">
+        <img src="assets/img/npc-forge-generator-dnd.webp" alt="NPC Forge — Generador de aldeanos y personajes no jugadores para D&amp;D 5.5e" width="600" height="400" loading="lazy" decoding="async">
+      </figure>
+      <div class="about-copy">
+        <h2 class="about-title" id="aboutTitle">Qué es NPC Forge y cómo agiliza tus partidas de D&amp;D</h2>
+        <p class="about-text"><strong>NPC Forge</strong> es un generador gratuito de aldeanos y personajes no jugadores (NPCs) de CR 0 pensado para Dungeon Masters de <em>Dungeons &amp; Dragons 5e y Reglas 2024 (5.5e)</em>. En un clic crea un habitante completo con especie, edad, oficio (incluidos aprendices menores de 18 años), apariencia física, tono de voz para interpretar en la mesa, rasgos de personalidad y ganchos de aventura.</p>
+        <p class="about-text">Cada ficha calcula automáticamente los modificadores de característica, el bono de competencia (+2), el ataque y daño del arma equipada según Fuerza o Destreza, además de equipo con monedas y baratijas curiosas. Pulsa cualquier campo para editarlo en vivo, cópialo al portapapeles o expórtalo como PDF con formato clásico de D&amp;D.</p>
+      </div>
+    </section>
 
   </main>
 
