@@ -22,7 +22,6 @@
     'Ravenscroft', 'Stonehill', 'Thornbury', 'Underhill', 'Whitlock'
   ];
 
-  const STAT_BAG = [8, 9, 9, 10, 10, 10, 10, 10, 11, 11, 12];
   const STAT_ORDER = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'];
 
   let customMode = false;
@@ -52,6 +51,48 @@
     if (r < 0.30) return data.coinTypes[0];
     if (r < 0.90) return data.coinTypes[1];
     return data.coinTypes[2];
+  }
+
+  function rollBaseStat() {
+    const r = Math.random();
+    if (r < 0.60) return randInt(10, 11);
+    if (r < 0.85) return randInt(8, 9);
+    return 12;
+  }
+
+  function generateCommonerStats() {
+    const vals = STAT_ORDER.map(() => rollBaseStat());
+    const count12 = () => vals.filter((v) => v === 12).length;
+    const count8 = () => vals.filter((v) => v === 8).length;
+    const countLow = () => vals.filter((v) => v === 8 || v === 9).length;
+
+    // Si tiene 2+ stats en 12, debe tener mínimo 3 en 8
+    if (count12() >= 2) {
+      while (count8() < 3) {
+        const midCandidates = vals
+          .map((v, i) => (v !== 8 && v !== 12 ? i : -1))
+          .filter((i) => i !== -1);
+        const targetIdx = midCandidates.length > 0
+          ? pick(midCandidates)
+          : pick(vals.map((v, i) => (v === 12 ? i : -1)).filter((i) => i !== -1));
+        vals[targetIdx] = 8;
+      }
+    }
+
+    // Si tiene 2+ stats en 8 o 9, debe tener mínimo 1 en 12
+    if (countLow() >= 2 && count12() === 0) {
+      const midCandidates = vals
+        .map((v, i) => (v === 10 || v === 11 ? i : -1))
+        .filter((i) => i !== -1);
+      const targetIdx = midCandidates.length > 0
+        ? pick(midCandidates)
+        : randInt(0, vals.length - 1);
+      vals[targetIdx] = 12;
+    }
+
+    const stats = {};
+    STAT_ORDER.forEach((key, idx) => { stats[key] = vals[idx]; });
+    return stats;
   }
 
   function buildGear() {
@@ -108,8 +149,7 @@
       ? ui.apprenticePrefix + (window.NPC_I18N.lang === 'es' ? baseJob.toLowerCase() : baseJob)
       : baseJob;
 
-    const stats = {};
-    STAT_ORDER.forEach((key) => { stats[key] = pick(STAT_BAG); });
+    const stats = generateCommonerStats();
 
     const look = data.formatLook(
       pick(data.hair),
