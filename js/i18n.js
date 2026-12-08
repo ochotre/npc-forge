@@ -43,7 +43,18 @@
         alignmentLabel: 'Alineamiento',
         langLabel: 'Idiomas',
         gearLabel: 'Equipo',
-        combatNote: 'Ataque: Garrote +2 al impacto, 1d4 contundente. Bonificador de competencia +2.',
+        profNote: 'Bonificador de competencia +2.',
+        attackTypes: {
+          melee: 'Tirada de ataque cuerpo a cuerpo:',
+          ranged: 'Tirada de ataque a distancia:',
+          both: 'Tirada de ataque cuerpo a cuerpo o a distancia:'
+        },
+        hitLabel: 'Impacto:',
+        damageWord: 'de daño',
+        reachPrefix: 'alcance',
+        rangePrefix: 'alcance',
+        orRange: 'o alcance',
+        ftUnit: 'pies',
         commonLang: 'Común',
         langJoin: ' y ',
         gearClothes: 'Ropa común',
@@ -189,6 +200,19 @@
           'Habla con voz potente de campo abierto. Tono resonante que se oye al otro lado de la plaza.'
         ],
         coinTypes: ['monedas de cobre', 'monedas de plata', 'monedas de oro'],
+        weapons: {
+          common: [
+            { id: 'sling', name: 'Honda', mode: 'ranged', ability: 'dex', range: '30/120', dice: '1d4', avg: 2.5, dmgType: 'contundente' },
+            { id: 'club', name: 'Garrote', mode: 'melee', ability: 'str', reach: '5', dice: '1d4', avg: 2.5, dmgType: 'contundente' },
+            { id: 'unarmed', name: 'Puño', mode: 'melee', ability: 'str', reach: '5', dice: null, avg: 1, dmgType: 'contundente' },
+            { id: 'dagger', name: 'Daga', mode: 'both', ability: 'finesse', reach: '5', range: '20/60', dice: '1d4', avg: 2.5, dmgType: 'perforante' }
+          ],
+          rare: [
+            { id: 'shortsword', name: 'Espada corta', mode: 'melee', ability: 'finesse', reach: '5', dice: '1d6', avg: 3.5, dmgType: 'perforante' },
+            { id: 'hand_crossbow', name: 'Ballesta de mano', mode: 'ranged', ability: 'dex', range: '30/120', dice: '1d6', avg: 3.5, dmgType: 'perforante' },
+            { id: 'quarterstaff', name: 'Bastón', mode: 'melee', ability: 'str', reach: '5', dice: '1d6', avg: 3.5, dmgType: 'contundente' }
+          ]
+        },
         trinkets: [
           'un dado de hueso que siempre cae en uno',
           'una llave de latón que se siente tibia al tacto',
@@ -257,7 +281,18 @@
         alignmentLabel: 'Alignment',
         langLabel: 'Languages',
         gearLabel: 'Equipment',
-        combatNote: 'Attack: Club +2 to hit, 1d4 bludgeoning. Proficiency Bonus +2.',
+        profNote: 'Proficiency Bonus +2.',
+        attackTypes: {
+          melee: 'Melee Attack Roll:',
+          ranged: 'Ranged Attack Roll:',
+          both: 'Melee or Ranged Attack Roll:'
+        },
+        hitLabel: 'Hit:',
+        damageWord: 'damage',
+        reachPrefix: 'reach',
+        rangePrefix: 'range',
+        orRange: 'or range',
+        ftUnit: 'ft.',
         commonLang: 'Common',
         langJoin: ' and ',
         gearClothes: 'Common clothes',
@@ -403,6 +438,19 @@
           'Projects like someone used to open fields. Booming voice that carries across the square.'
         ],
         coinTypes: ['copper pieces', 'silver pieces', 'gold pieces'],
+        weapons: {
+          common: [
+            { id: 'sling', name: 'Sling', mode: 'ranged', ability: 'dex', range: '30/120', dice: '1d4', avg: 2.5, dmgType: 'bludgeoning' },
+            { id: 'club', name: 'Club', mode: 'melee', ability: 'str', reach: '5', dice: '1d4', avg: 2.5, dmgType: 'bludgeoning' },
+            { id: 'unarmed', name: 'Unarmed Strike', mode: 'melee', ability: 'str', reach: '5', dice: null, avg: 1, dmgType: 'bludgeoning' },
+            { id: 'dagger', name: 'Dagger', mode: 'both', ability: 'finesse', reach: '5', range: '20/60', dice: '1d4', avg: 2.5, dmgType: 'piercing' }
+          ],
+          rare: [
+            { id: 'shortsword', name: 'Shortsword', mode: 'melee', ability: 'finesse', reach: '5', dice: '1d6', avg: 3.5, dmgType: 'piercing' },
+            { id: 'hand_crossbow', name: 'Hand Crossbow', mode: 'ranged', ability: 'dex', range: '30/120', dice: '1d6', avg: 3.5, dmgType: 'piercing' },
+            { id: 'quarterstaff', name: 'Quarterstaff', mode: 'melee', ability: 'str', reach: '5', dice: '1d6', avg: 3.5, dmgType: 'bludgeoning' }
+          ]
+        },
         trinkets: [
           'a bone die that always lands on one',
           'a brass key that feels faintly warm to the touch',

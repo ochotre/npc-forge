@@ -23,6 +23,7 @@
   ];
 
   const STAT_ORDER = ['STR', 'DEX', 'CON', 'INT', 'WIS', 'CHA'];
+  const PROFICIENCY_BONUS = 2;
 
   let customMode = false;
   let currentNpc = null;
@@ -93,6 +94,70 @@
     const stats = {};
     STAT_ORDER.forEach((key, idx) => { stats[key] = vals[idx]; });
     return stats;
+  }
+
+  function pickWeapon() {
+    return Math.random() < 0.001
+      ? pick(data.weapons.rare)
+      : pick(data.weapons.common);
+  }
+
+  function formatSigned(val) {
+    return (val >= 0 ? '+' : '') + val;
+  }
+
+  function getWeaponAbilityMod(weapon, stats) {
+    const strMod = Math.floor(((Number(stats.STR) || 10) - 10) / 2);
+    const dexMod = Math.floor(((Number(stats.DEX) || 10) - 10) / 2);
+    if (weapon.ability === 'dex') return dexMod;
+    if (weapon.ability === 'finesse') return Math.max(strMod, dexMod);
+    return strMod;
+  }
+
+  function buildAttackParts(weapon, stats) {
+    const mod = getWeaponAbilityMod(weapon, stats);
+    const toHit = formatSigned(PROFICIENCY_BONUS + mod);
+
+    let distanceText = '';
+    if (weapon.mode === 'melee') {
+      distanceText = `${ui.reachPrefix} ${weapon.reach} ${ui.ftUnit}`;
+    } else if (weapon.mode === 'ranged') {
+      distanceText = `${ui.rangePrefix} ${weapon.range} ${ui.ftUnit}`;
+    } else {
+      distanceText = `${ui.reachPrefix} ${weapon.reach} ${ui.ftUnit} ${ui.orRange} ${weapon.range} ${ui.ftUnit}`;
+    }
+
+    let dmgAvg;
+    let dmgRoll = '';
+    if (weapon.dice) {
+      dmgAvg = Math.max(1, Math.floor(weapon.avg + mod));
+      if (mod > 0) dmgRoll = `(${weapon.dice} + ${mod})`;
+      else if (mod < 0) dmgRoll = `(${weapon.dice} - ${Math.abs(mod)})`;
+      else dmgRoll = `(${weapon.dice})`;
+    } else {
+      dmgAvg = Math.max(1, 1 + mod);
+    }
+
+    return { toHit, distanceText, dmgAvg, dmgRoll };
+  }
+
+  function renderAttackHtml(npc) {
+    const w = npc.weapon;
+    const { toHit, distanceText, dmgAvg, dmgRoll } = buildAttackParts(w, npc.stats);
+    const rollSpan = dmgRoll ? ` <span class="dice-pill">${escapeHtml(dmgRoll)}</span>` : '';
+    const dmgSuffix = window.NPC_I18N.lang === 'es'
+      ? `${ui.damageWord} ${w.dmgType}`
+      : `${w.dmgType.charAt(0).toUpperCase() + w.dmgType.slice(1)} ${ui.damageWord}`;
+
+    return `
+      <strong><em>${escapeHtml(w.name)}.</em></strong>
+      <em>${escapeHtml(ui.attackTypes[w.mode])}</em>
+      <span class="dice-pill">${escapeHtml(toHit)}</span>,
+      ${escapeHtml(distanceText)}.
+      <em>${escapeHtml(ui.hitLabel)}</em>
+      ${dmgAvg}${rollSpan} ${escapeHtml(dmgSuffix)}.
+      <span class="combat-prof">${escapeHtml(ui.profNote)}</span>
+    `;
   }
 
   function buildGear() {
@@ -180,6 +245,7 @@
       voice: capitalize(pick(data.voices)),
       hook: capitalize(hook),
       blurb,
+      weapon: pickWeapon(),
       gear: buildGear()
     };
   }
@@ -194,6 +260,10 @@
           currentNpc.stats[statKey] = val;
           const modEl = el.parentElement.querySelector('.stat-mod');
           if (modEl) modEl.textContent = `(${calcMod(val)})`;
+          if (statKey === 'STR' || statKey === 'DEX') {
+            const combatEl = document.getElementById('combatNote');
+            if (combatEl) combatEl.innerHTML = renderAttackHtml(currentNpc);
+          }
         } else {
           currentNpc[key] = val;
         }
@@ -269,7 +339,7 @@
             <dt>${escapeHtml(ui.langLabel)}</dt><dd contenteditable="true" data-k="lang">${escapeHtml(npc.lang)}</dd>
             <dt>${escapeHtml(ui.gearLabel)}</dt><dd contenteditable="true" data-k="gear">${escapeHtml(npc.gear)}</dd>
           </dl>
-          <p class="combat-note">${escapeHtml(ui.combatNote)}</p>
+          <p class="combat-note" id="combatNote">${renderAttackHtml(npc)}</p>
         </section>
       </div>
 
