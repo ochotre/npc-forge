@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Librería de NPCs — NPC Forge (D&amp;D 2024)</title>
+  <meta name="description" content="Explora, filtra por categoría, despliega fichas completas y exporta tus NPCs guardados en NPC Forge.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#06080F">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=20261209b">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Arcane Navigation Bar -->
+  <header class="arcane-navbar" role="banner">
+    <a href="index.html" class="brand-wrapper" aria-label="NPC Forge Inicio">
+      <div class="brand-sigil" aria-hidden="true">⚜</div>
+      <span class="brand-text">NPC FORGE</span>
+      <span class="brand-badge">D&amp;D 2024</span>
+    </a>
+
+    <div class="nav-actions">
+      <a href="index.html" class="btn-pill">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Generador</span>
+      </a>
+
+      <a href="library.html" class="btn-pill btn-pill-library active" aria-current="page">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Librería</span>
+        <span class="library-count-badge" id="libraryCountBadge">0</span>
+      </a>
+
+      <div class="forge-switcher">
+        <button class="btn-pill forge-switcher-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="const p=this.closest('.forge-switcher');const o=p.classList.toggle('open');this.setAttribute('aria-expanded',String(o));">
+          <span>Forjas</span>
+          <svg class="chevron" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="forge-switcher-menu" role="menu">
+          <a href="https://appfor.cloud/" class="forge-switcher-item" role="menuitem">
+            <span>Inicio</span>
+            <span class="forge-switcher-sub">appfor.cloud</span>
+          </a>
+          <a href="https://spellforge.appfor.cloud/" class="forge-switcher-item" role="menuitem">
+            <span>✦ SpellForge</span>
+            <span class="forge-switcher-sub">Conjuros</span>
+          </a>
+          <a href="https://monsterforge.appfor.cloud/" class="forge-switcher-item" role="menuitem">
+            <span>⚔ MonsterForge</span>
+            <span class="forge-switcher-sub">Monstruos</span>
+          </a>
+          <a href="https://npcforge.appfor.cloud/" class="forge-switcher-item active" role="menuitem">
+            <span>⚜ NPC Forge</span>
+            <span class="forge-switcher-sub">Aldeanos</span>
+          </a>
+        </div>
+      </div>
+
+      <button class="btn-pill" id="themeToggleBtn" type="button" aria-label="Cambiar tema" title="Cambiar tema" aria-pressed="false">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+
+      <a href="/en/library.html" class="btn-pill" id="langToggleBtn" hreflang="en" lang="en" aria-label="Switch to English version (NPC Library EN)" title="English version">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>EN</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-container" role="main">
+    <section class="library-page-header">
+      <div>
+        <span class="hero-tag">Archivo de Campaña · D&amp;D 5.5e</span>
+        <h1 class="library-page-title">Librería de NPCs</h1>
+        <p class="library-page-subtitle">Filtra por categoría o características, despliega la ficha completa con (+) y envíalos al generador o expórtalos.</p>
+      </div>
+      <div class="library-pc-actions">
+        <button class="btn-secondary btn-sm" id="btnExportLibraryPc" type="button">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Guardar librería en PC (.json)</span>
+        </button>
+        <label class="btn-secondary btn-sm library-import-label" for="inputImportLibraryPc">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Cargar desde PC (.json)</span>
+          <input id="inputImportLibraryPc" type="file" accept=".json,application/json" hidden>
+        </label>
+      </div>
+    </section>
+
+    <!-- D&D Beyond Style Filter Bar -->
+    <section class="library-filter-wrapper" aria-label="Filtros de librería">
+      <form class="library-filter-panel" id="libraryFilterForm">
+        <div class="filter-grid-primary">
+          <div class="filter-field">
+            <label for="fltName">Nombre del NPC</label>
+            <input id="fltName" type="search" placeholder="Buscar por nombre...">
+          </div>
+          <div class="filter-field">
+            <label for="fltCategory">Categoría</label>
+            <select id="fltCategory"></select>
+          </div>
+          <div class="filter-field">
+            <label for="fltSpecies">Especie</label>
+            <select id="fltSpecies"></select>
+          </div>
+          <div class="filter-field">
+            <label for="fltJob">Profesión</label>
+            <input id="fltJob" type="text" placeholder="Herrero, tabernero...">
+          </div>
+          <div class="filter-actions-col">
+            <button class="btn-primary filter-submit-btn" type="submit" id="btnFilterNpcs">Filtrar NPCs</button>
+            <button class="filter-reset-link" type="button" id="btnResetFilters">Restablecer filtros</button>
+          </div>
+        </div>
+
+        <div class="advanced-filters-panel" id="advancedFiltersPanel" hidden>
+          <div class="filter-field">
+            <label for="fltAlignment">Alineamiento</label>
+            <select id="fltAlignment"></select>
+          </div>
+          <div class="filter-field">
+            <label for="fltGender">Género</label>
+            <select id="fltGender"></select>
+          </div>
+          <div class="filter-field">
+            <label for="fltAgeMin">Rango de edad</label>
+            <div class="age-range-inputs">
+              <input id="fltAgeMin" type="number" min="1" placeholder="Mín" aria-label="Edad mínima">
+              <span class="range-sep">--</span>
+              <input id="fltAgeMax" type="number" min="1" placeholder="Máx" aria-label="Edad máxima">
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="advanced-toggle-wrap">
+        <button class="advanced-toggle-btn" id="btnToggleAdvanced" type="button" aria-expanded="false" aria-controls="advancedFiltersPanel">
+          <span>Mostrar filtros avanzados</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Category Quick Tabs & Count -->
+    <div class="library-subbar">
+      <div class="library-categories-inline" id="libraryCategoryTabs" role="tablist" aria-label="Categorías de NPCs"></div>
+      <div class="library-results-count" id="libraryResultsCount"></div>
+    </div>
+
+    <!-- Sortable NPC Table with Expandable (+) Rows -->
+    <section class="npc-table-container" aria-label="Listado de NPCs guardados">
+      <div class="npc-table-head" role="row">
+        <button class="npc-th npc-th-sort" type="button" data-sort="category">Categoría <span class="sort-arrows" aria-hidden="true">↕</span></button>
+        <button class="npc-th npc-th-sort" type="button" data-sort="name">Nombre <span class="sort-arrows" aria-hidden="true">↕</span></button>
+        <button class="npc-th npc-th-sort" type="button" data-sort="species">Especie <span class="sort-arrows" aria-hidden="true">↕</span></button>
+        <button class="npc-th npc-th-sort" type="button" data-sort="job">Profesión <span class="sort-arrows" aria-hidden="true">↕</span></button>
+        <button class="npc-th npc-th-sort" type="button" data-sort="alignment">Alineamiento <span class="sort-arrows" aria-hidden="true">↕</span></button>
+        <div class="npc-th">Gancho</div>
+        <div class="npc-th npc-th-expand" aria-hidden="true"></div>
+      </div>
+      <div class="npc-table-body" id="libraryTableBody"></div>
+    </section>
+  </main>
+
+  <footer class="arcane-footer" role="contentinfo">
+    <div>NPC Forge — Parte de la suite Forge para Dungeon Masters y la comunidad abierta de D&amp;D.</div>
+    <div class="footer-disclaimer">
+      Contenido compatible con el Documento de Referencia del Sistema (SRD 5.1 / SRD 5.2) bajo licencia Creative Commons Reconocimiento 4.0 Internacional (CC-BY-4.0).
+    </div>
+  </footer>
+
+  <aside class="toast-notice" id="toastNotice" role="status" aria-live="polite"></aside>
+
+  <script src="js/i18n.js?v=20261209b"></script>
+  <script src="js/npc-core.js?v=20261209b"></script>
+  <script src="js/library.js?v=20261209b"></script>
+</body>
+</html>
